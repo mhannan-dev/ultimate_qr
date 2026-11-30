@@ -1,0 +1,79 @@
+schema: spec-driven
+
+context: |
+  PRODUCT
+  Free, privacy-first QR Code Generator. Positioning: "Free QR Code Generator - No Expiration, No Sign Up."
+  Demand signal (Google Trends, 5y): stable (avg 78/100). Rising: "free qr code generator no expiration" (Breakout),
+  "qr code generator no expiration" (+2,050%), "free qr code generator no sign up" (+1,700%), "bulk qr code generator" (+1,300%).
+  Users are frustrated by "free" codes that later expire behind a paywall.
+
+  NON-NEGOTIABLE PRINCIPLES
+  - All QR generation happens in the browser. User data (URLs, Wi-Fi passwords, contact details, logos, CSV files) is never sent to any server or third party.
+  - Static QR codes are free forever, never expire, and require no sign-up.
+  - The site is static; server cost stays near zero as traffic grows.
+  - JavaScript loads only for interactive tools (Astro islands). Core Web Vitals stay green: LCP < 2.5 s, INP < 200 ms, CLS < 0.1.
+  - Accessible (WCAG 2.2 AA), mobile-first, light and dark mode.
+  - Honest monetisation: never present a paid feature as free; Pro (dynamic) codes keep redirecting even after cancellation.
+
+  TECH STACK (decided)
+  - Monorepo: pnpm workspaces - apps/web, apps/api (Phase 3 only), packages/qr, packages/types.
+  - Frontend: Astro (static output) + React islands for tools, TypeScript strict, Tailwind CSS.
+  - Content: Astro Content Collections, MDX, Zod-validated frontmatter.
+  - QR/barcode: qr-code-styling (error correction "H" whenever a logo is used), qr-scanner + BarcodeDetector, JsBarcode, @zxing/browser.
+  - Bulk: PapaParse + JSZip inside a Web Worker.
+  - Hosting: Cloudflare Pages; Cloudflare Web Analytics (cookieless); Google Search Console.
+  - Testing: Vitest (units), Playwright (E2E + generate-then-decode), Lighthouse CI.
+  - Backend (Phase 3 only): Hono on Cloudflare Workers (api. subdomain), redirects via Workers + KV (go. subdomain),
+    Supabase PostgreSQL via Hyperdrive, Drizzle ORM, Zod, Supabase Auth, Paddle or Lemon Squeezy.
+  - AI: out of scope for year one. Do not design or implement AI features.
+
+  CONVENTIONS
+  - TypeScript strict everywhere; no `any` in packages/qr (enforced by lint).
+  - packages/qr contains pure, framework-free functions: no React, no DOM, except in explicitly named browser adapters (files/modules named *.browser.ts).
+  - Conventional Commits; one OpenSpec change per pull request.
+  - Requirements use SHALL/MUST; every requirement has at least one Scenario with WHEN/THEN.
+  - Implement one approved change at a time, in task order, ticking tasks as they complete.
+  - If implementation shows a spec is wrong or incomplete: stop, update the change's spec delta, re-validate, tell the owner before continuing.
+  - Never expand scope silently; propose a new change instead.
+  - A change is done only when: tasks complete, tests pass (incl. decode tests for affected QR types), Lighthouse budgets pass,
+    `openspec validate --strict` passes, and the change is archived with `openspec archive <id>`.
+  - Never commit secrets; use environment variables and Wrangler secrets.
+
+  OUT OF SCOPE until explicitly approved
+  User accounts, dynamic QR, payments, AI features, any server-side processing of user QR data,
+  third-party share/social SDKs, cookies that require a consent banner.
+  Phase 2 (only when the owner asks, after launch): add-qr-scanner, add-barcode-tools, add-pro-waitlist, month-2/3 tool pages, add-i18n (de -> fr -> es, hreflang).
+  Phase 3 (only when the owner asks, after ~100 waitlist emails): add-api-foundation, add-dynamic-qr, add-auth, add-billing.
+
+  LEGAL / TRUST
+  Privacy Policy (incl. ad-cookie disclosure for later AdSense), About, Contact, Terms, Disclaimer ("test your code before printing"),
+  footer notice: "QR Code is a registered trademark of DENSO WAVE INCORPORATED."
+
+  CONTENT RULE (critical for AdSense and Google quality)
+  Agents MUST NOT generate filler marketing text or AI-written articles for page bodies (tool pages, legal pages, about).
+  Create the structure with clearly marked placeholders `{/* TODO(human): ... */}` for: intro, step-by-step guide with screenshots,
+  real use cases, own test results, troubleshooting, FAQ. The owner writes that content.
+  Agents MAY write UI microcopy, form labels, error messages and guideline hint messages.
+
+rules:
+  proposal:
+    - Include sections Why, What Changes, Capabilities, Impact, and a final "Definition of Done" checklist (plain bullets).
+    - State explicitly what is out of scope for this change.
+    - Never list an out-of-scope item (accounts, dynamic QR, payments, AI, server-side QR data processing) as in scope.
+  specs:
+    - Requirements use SHALL or MUST; every requirement has at least one Scenario with WHEN and THEN.
+    - Specs never require sending QR payloads, logos or uploaded files to a server.
+  design:
+    - Record alternatives considered for each non-obvious decision.
+  tasks:
+    - Every task states how it is verified (test, command or observable behaviour).
+    - Changes that touch a QR type include a generate-then-decode test for that type.
+
+operations:
+  apply:
+    guidance:
+      - Tick each task in tasks.md as soon as it is done.
+      - Stop and report if a spec turns out to be wrong; update the delta and re-validate before continuing.
+  archive:
+    guidance:
+      - Run `openspec validate --strict` before archiving and confirm Lighthouse budgets and decode tests passed.
