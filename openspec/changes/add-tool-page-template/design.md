@@ -2,7 +2,7 @@
 
 ## Context
 
-Encoders, renderer and guideline engine exist in `@app/qr`. Astro static output with `trailingSlash: 'always'`.
+Encoders, renderer and guideline engine exist in `@freelyqr/qr`. Astro static output with `trailingSlash: 'always'`.
 
 ## Goals / Non-Goals
 

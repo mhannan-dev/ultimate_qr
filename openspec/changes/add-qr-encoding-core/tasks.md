@@ -3,7 +3,7 @@
 ## 1. Shared types
 
 - [ ] 1.1 Add `QrType` union, per-type input interfaces, `Ecl`, `FieldError` and `EncodeResult` to `packages/types`; verify `pnpm typecheck` passes
-- [ ] 1.2 Add `escape.ts` helpers (Wi-Fi, vCard/iCalendar text, RFC 6068 percent-encoding) with unit tests for every special character; verify `pnpm --filter @app/qr test` passes
+- [ ] 1.2 Add `escape.ts` helpers (Wi-Fi, vCard/iCalendar text, RFC 6068 percent-encoding) with unit tests for every special character; verify `pnpm --filter @freelyqr/qr test` passes
 
 ## 2. Simple builders
 

@@ -2,6 +2,7 @@ schema: spec-driven
 
 context: |
   PRODUCT
+  Brand: FreelyQR (package scope @freelyqr/*). Intended domain: freelyqr.com (not yet registered; confirm before use).
   Free, privacy-first QR Code Generator. Positioning: "Free QR Code Generator - No Expiration, No Sign Up."
   Demand signal (Google Trends, 5y): stable (avg 78/100). Rising: "free qr code generator no expiration" (Breakout),
   "qr code generator no expiration" (+2,050%), "free qr code generator no sign up" (+1,700%), "bulk qr code generator" (+1,300%).

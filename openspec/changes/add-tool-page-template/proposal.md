@@ -26,7 +26,7 @@ None.
 ## Impact
 
 - New code: `apps/web/src/content.config.ts`, `src/content/tools/`, `src/layouts/*`, `src/pages/[slug].astro`, `src/components/tool/*`.
-- Uses `@app/qr` encoders, renderer and guidelines.
+- Uses `@freelyqr/qr` encoders, renderer and guidelines.
 - First page in the repo to ship client JS (only the tool island).
 
 ## Definition of Done

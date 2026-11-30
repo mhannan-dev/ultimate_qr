@@ -3,7 +3,7 @@
 ## 1. Pure options model
 
 - [ ] 1.1 Add `RenderOptions`, defaults and presets (`classic`, `rounded`, `dots`, `classy`) in `packages/qr/src/render/options.ts`; verify unit tests for defaults and preset values
-- [ ] 1.2 Implement clamping (margin ≥ 4 modules, PNG size 256–4096, hex colour validation) with unit tests; verify `pnpm --filter @app/qr test`
+- [ ] 1.2 Implement clamping (margin ≥ 4 modules, PNG size 256–4096, hex colour validation) with unit tests; verify `pnpm --filter @freelyqr/qr test`
 - [ ] 1.3 Implement privacy-safe file-name builder `qr-<type>-<yyyy-mm-dd>.<ext>` with a test proving payload text never appears in the name
 
 ## 2. Browser adapter

@@ -3,7 +3,7 @@
 ## 1. Build configuration
 
 - [ ] 1.1 Add `wrangler.toml` (Pages output dir, Analytics Engine binding) and document required env vars in `docs/deploy.md`; verify `wrangler pages dev apps/web/dist` serves the site and `/e` locally
-- [ ] 1.2 Create the Pages project (owner action) with build command `pnpm --filter web build`, output `apps/web/dist`, Node/pnpm versions; verify a PR preview deployment builds successfully
+- [ ] 1.2 Create the Pages project (owner action) with build command `pnpm --filter @freelyqr/web build`, output `apps/web/dist`, Node/pnpm versions; verify a PR preview deployment builds successfully
 
 ## 2. Headers and redirects
 

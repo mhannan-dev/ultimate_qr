@@ -27,4 +27,4 @@ Greenfield repository (only the bootstrap prompt and `openspec/` exist). Stack i
 ## Risks / Trade-offs
 
 - [Consuming TS source from `packages/qr` couples it to Vite's TS handling] → acceptable until a second consumer (e.g. `apps/api`) exists; then add a build step.
-- [ESLint global restrictions can miss DOM use through type-only access] → `tsconfig` for `packages/qr` excludes the `DOM` lib except in a separate `tsconfig.browser.json` that includes only `*.browser.ts`; typecheck catches what lint misses.
+- [ESLint global restrictions can miss DOM use through type-only access] → `packages/qr/tsconfig.pure.json` omits the `DOM` lib and excludes `*.browser.ts` and tests; `tsconfig.json` (DOM included) covers adapters, tests and tooling so type-aware lint sees every file. `typecheck` runs both, so tsc catches what lint misses.

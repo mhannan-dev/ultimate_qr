@@ -1,0 +1,11 @@
+---
+import { MIN_QUIET_ZONE_MODULES } from '@freelyqr/qr';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="QR Code Generator">
+  <h1 class="p-4 text-2xl font-bold">QR Code Generator</h1>
+  <p class="px-4" data-testid="quiet-zone">
+    Quiet zone: {MIN_QUIET_ZONE_MODULES} modules
+  </p>
+</BaseLayout>
